@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import LetterCascade from "@/components/primitives/LetterCascade";
 import StarField from "@/components/starfield/StarField";
 import { DUR, EASE } from "@/lib/motion";
+import { LINKEDIN_LABEL, LINKEDIN_URL, LinkedInGlyph } from "@/components/primitives/LinkedIn";
 
 /**
  * Mobile Contact panel.
@@ -165,21 +166,39 @@ export default function MobileContactSection() {
               {EMAIL}
             </a>
 
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noreferrer"
-              data-no-advance
-              aria-label={`Instagram @${INSTAGRAM_HANDLE}`}
-              style={{
-                color: "var(--fg)",
-                display: "inline-flex",
-                padding: "0.25rem",
-                margin: "-0.25rem",
-              }}
-            >
-              <InstagramGlyph />
-            </a>
+            <div style={{ display: "flex", alignItems: "center", gap: "1.25rem" }}>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noreferrer"
+                data-no-advance
+                aria-label={`Instagram @${INSTAGRAM_HANDLE}`}
+                style={{
+                  color: "var(--fg)",
+                  display: "inline-flex",
+                  padding: "0.25rem",
+                  margin: "-0.25rem",
+                }}
+              >
+                <InstagramGlyph />
+              </a>
+
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noreferrer"
+                data-no-advance
+                aria-label={LINKEDIN_LABEL}
+                style={{
+                  color: "var(--fg)",
+                  display: "inline-flex",
+                  padding: "0.25rem",
+                  margin: "-0.25rem",
+                }}
+              >
+                <LinkedInGlyph size={28} strokeWidth={1.6} />
+              </a>
+            </div>
           </motion.div>
         </div>
 

@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import LetterCascade from "@/components/primitives/LetterCascade";
 import StarField from "@/components/starfield/StarField";
 import { DUR, EASE } from "@/lib/motion";
+import { LINKEDIN_LABEL, LINKEDIN_URL, LinkedInGlyph } from "@/components/primitives/LinkedIn";
 
 /* ─── Copy ──────────────────────────────────────────────────────────────── */
 
@@ -109,7 +110,7 @@ export default function ContactSection() {
             ))}
           </p>
 
-          {/* Email + Instagram row — the email reads as the primary
+          {/* Email + Instagram + LinkedIn row — the email reads as the primary
               contact channel (mailto link), the Instagram icon is a
               secondary social handle to the right. */}
           <div
@@ -184,6 +185,30 @@ export default function ContactSection() {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
               </svg>
+            </motion.a>
+
+            <motion.a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={LINKEDIN_LABEL}
+              data-cursor="view"
+              data-magnetic
+              data-no-advance
+              whileHover={{ scale: 1.1 }}
+              transition={{ type: "spring", stiffness: 400, damping: 22 }}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "1.75rem",
+                height: "1.75rem",
+                color: "var(--fg)",
+                cursor: "inherit",
+                textDecoration: "none",
+              }}
+            >
+              <LinkedInGlyph />
             </motion.a>
           </div>
         </motion.div>

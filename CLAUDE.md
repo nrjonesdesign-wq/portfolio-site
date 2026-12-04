@@ -304,6 +304,10 @@ Project group labels (HIRED / INSPIRED) and inter-row strokes are full opacity (
 
 **Reel labels**: image `ReelItem`s take an optional `label`, rendered bottom-left on the case-study reel tile (desktop `ReelTileContent`, mobile `MobileCaseStudyPanel`) as `[ LABEL ]` in the audio hint's style: Geist Mono, uppercase, white with `mix-blend-mode: difference`, `pointer-events: none` so the lightbox click still lands. Used by Velvet Isles and Morning Brief (hero tile). Video items take `label` too, shown only when `hasAudio: false` (the audio hint uses the same bottom-left spot) — Morning Brief's hero is a looping silent MP4 with a label.
 
+## Social links
+
+- **LinkedIn** sits beside Instagram in both homepage Contact sections (desktop `ContactSection`, phone `MobileContactSection`, where the two icons share one row under the email) and at the end of the /approach Contact row. URL, aria-label and the outline glyph (same 24-unit rounded-square style as the Instagram glyph, currentColor) live in `components/primitives/LinkedIn.tsx`; change the profile URL there.
+
 ## Approach page (`/approach`)
 
 Standalone route (`app/approach/`), not a snap panel. Plain scrolling page built with a CSS module (`approach.module.css`) so its `@media` rules stay out of globals.css (see Build Gotcha #1).

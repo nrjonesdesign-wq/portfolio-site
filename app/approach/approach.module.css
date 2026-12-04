@@ -235,6 +235,9 @@
 .email, .copy { display: inline-block; font-family: var(--font-geist-mono), monospace; font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.04em; line-height: 1.2; border: 0; border-radius: 0; padding: 0.35rem 0.6rem; text-decoration: none; overflow-wrap: anywhere; }
 .page a.email { background: var(--fg); color: var(--bg); }
 .copy { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); text-transform: uppercase; }
+/* LinkedIn icon link in the Contact row — the homepage Contact glyph size (1.75rem), --fg outline. */
+.page a.social { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; color: var(--fg); text-decoration: none; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) and (pointer: fine) { .page a.social:hover { transform: scale(1.1); } }
 /* Footer — fixed homepage meta row (see ApproachFooter). Colours come
    from the root --bg / --fg, which ApproachTint sets per section. */
 .footDesk { position: fixed; bottom: 0; left: 0; right: 0; height: 5rem; z-index: 50; display: flex; align-items: center; color: var(--fg); }

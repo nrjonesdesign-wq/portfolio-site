@@ -8,6 +8,7 @@ import { ApproachFooter, ApproachMobileNav, ApproachTint, CopyEmail, NavPlanet, 
 import StarField from "@/components/starfield/StarField";
 import LetterCascade from "@/components/primitives/LetterCascade";
 import { STAGGER } from "@/lib/motion";
+import { LINKEDIN_LABEL, LINKEDIN_URL, LinkedInGlyph } from "@/components/primitives/LinkedIn";
 
 export const metadata: Metadata = {
   title: "Approach — Nathaniel Robert Jones",
@@ -291,6 +292,9 @@ export default function ApproachPage() {
           <Reveal className={styles.ctaRow} delay={0.85}>
             <a className={styles.email} href={`mailto:${EMAIL}`} data-cursor="view" data-magnetic>{EMAIL}</a>
             <CopyEmail email={EMAIL} />
+            <a className={styles.social} href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label={LINKEDIN_LABEL} data-cursor="view" data-magnetic>
+              <LinkedInGlyph />
+            </a>
           </Reveal>
         </div>
       </section>
