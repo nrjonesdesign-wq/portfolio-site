@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import LetterCascade from "@/components/primitives/LetterCascade";
 import StarField from "@/components/starfield/StarField";
 import { DUR, EASE } from "@/lib/motion";
-import { LINKEDIN_LABEL, LINKEDIN_URL, LinkedInGlyph } from "@/components/primitives/LinkedIn";
+import { LINKEDIN_LABEL, LINKEDIN_URL, LinkedInGlyph, WORK_STATUS } from "@/components/primitives/LinkedIn";
 
 /**
  * Mobile Contact panel.
@@ -147,6 +147,13 @@ export default function MobileContactSection() {
               Have a project in mind?
               <br />
               Want to hire me? Let&apos;s talk!
+            </p>
+
+            <p
+              className="text-label"
+              style={{ color: "var(--fg)", margin: 0, maxWidth: "16rem" }}
+            >
+              {WORK_STATUS}
             </p>
 
             <a

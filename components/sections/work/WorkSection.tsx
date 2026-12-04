@@ -503,7 +503,7 @@ function ProjectList({
 }) {
   return (
     <div style={{ borderTop: "1px solid var(--fg)" }}>
-      <GroupLabel label="Hired" />
+      <GroupLabel label="Hired" sub="Client work" />
       {hired.map((p, i) => (
         <ProjectRow
           key={p.slug}
@@ -518,7 +518,7 @@ function ProjectList({
           onOpenCaseStudy={onOpenCaseStudy}
         />
       ))}
-      <GroupLabel label="Inspired" />
+      <GroupLabel label="Inspired" sub="Self-initiated" />
       {inspired.map((p, i) => (
         <ProjectRow
           key={p.slug}
@@ -640,7 +640,10 @@ export function DisciplineMarquee({ text }: { text: string }) {
   );
 }
 
-function GroupLabel({ label }: { label: string }) {
+/** Group subtitles (HIRED = client work, INSPIRED = self-initiated): a
+ *  quieter mono note on the label's line, so the group names read at a
+ *  glance for someone new to the site. */
+function GroupLabel({ label, sub }: { label: string; sub?: string }) {
   return (
     <div
       style={{
@@ -683,6 +686,20 @@ function GroupLabel({ label }: { label: string }) {
       >
         {label}
       </span>
+      {sub && (
+        <span
+          className="text-label"
+          style={{
+            position: "relative",
+            color: "var(--fg)",
+            opacity: 0.85,
+            fontWeight: 400,
+            marginLeft: "0.75rem",
+          }}
+        >
+          · {sub}
+        </span>
+      )}
     </div>
   );
 }

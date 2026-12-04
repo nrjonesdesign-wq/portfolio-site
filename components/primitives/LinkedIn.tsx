@@ -35,3 +35,6 @@ export function LinkedInGlyph({
     </svg>
   );
 }
+
+/** Where and how the user works: shown in every Contact area. */
+export const WORK_STATUS = "Los Angeles · remote · open to full-time and freelance";

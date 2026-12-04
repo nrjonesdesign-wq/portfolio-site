@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import LetterCascade from "@/components/primitives/LetterCascade";
 import StarField from "@/components/starfield/StarField";
 import { DUR, EASE } from "@/lib/motion";
-import { LINKEDIN_LABEL, LINKEDIN_URL, LinkedInGlyph } from "@/components/primitives/LinkedIn";
+import { LINKEDIN_LABEL, LINKEDIN_URL, LinkedInGlyph, WORK_STATUS } from "@/components/primitives/LinkedIn";
 
 /* ─── Copy ──────────────────────────────────────────────────────────────── */
 
@@ -108,6 +108,13 @@ export default function ContactSection() {
                 {line}
               </span>
             ))}
+          </p>
+
+          <p
+            className="text-label"
+            style={{ color: "var(--fg)", margin: "-0.75rem 0 1.25rem" }}
+          >
+            {WORK_STATUS}
           </p>
 
           {/* Email + Instagram + LinkedIn row — the email reads as the primary

@@ -296,7 +296,7 @@ Project data shape (`Project`):
 
 The `View Work` link uses `data-no-advance` so the global click-advance handler in `page.tsx` doesn't fire. `href` is reserved for case-study routes (currently `preventDefault`s).
 
-Project group labels (HIRED / INSPIRED) and inter-row strokes are full opacity (`var(--fg)` directly, no `color-mix` transparency).
+Group labels carry a quieter subtitle on the same line (`sub`, weight 400, 0.85 opacity: HIRED · Client work, INSPIRED · Self-initiated; desktop `GroupLabel` in `WorkSection.tsx`, phone `GroupLabel` in `MobileWorkSection.tsx`). Project group labels (HIRED / INSPIRED) and inter-row strokes are full opacity (`var(--fg)` directly, no `color-mix` transparency).
 
 **Reel axis + tile ratio overrides**: `CaseStudyContent.reelDirection` overrides the desktop reel's group default (HIRED vertical, INSPIRED horizontal); the mobile reel is always vertical. `reelAspect` sets the tile ratio for `cover` reels on desktop and mobile (default `"16 / 9"`) — set it to the assets' own ratio so slides fill the width uncropped. Morning Brief uses `vertical` + `"8 / 5"` (slides 4800×3000, clips 3200×2000 — 2× and 4∕3× the 2400×1500 layout, for Retina and the lightbox; clips stop at 3200 wide so phones decode them in hardware).
 
@@ -306,6 +306,7 @@ Project group labels (HIRED / INSPIRED) and inter-row strokes are full opacity (
 
 ## Social links
 
+- **Location / availability line** (`WORK_STATUS` in `components/primitives/LinkedIn.tsx`: "Los Angeles · remote · open to full-time and freelance") shows in the mono label style above the email in both homepage Contact sections and under the note in the /approach Contact band (`.ctaStatus`).
 - **LinkedIn** sits beside Instagram in both homepage Contact sections (desktop `ContactSection`, phone `MobileContactSection`, where the two icons share one row under the email) and at the end of the /approach Contact row. URL, aria-label and the outline glyph (same 24-unit rounded-square style as the Instagram glyph, currentColor) live in `components/primitives/LinkedIn.tsx`; change the profile URL there.
 
 ## Approach page (`/approach`)

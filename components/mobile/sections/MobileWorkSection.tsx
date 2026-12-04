@@ -223,6 +223,7 @@ export default function MobileWorkSection({
       <div style={{ borderTop: "1px solid var(--fg)" }}>
         <ProjectGroup
           label="Hired"
+          sub="Client work"
           projects={HIRED}
           openSlug={openSlug}
           onToggle={toggle}
@@ -230,6 +231,7 @@ export default function MobileWorkSection({
         />
         <ProjectGroup
           label="Inspired"
+          sub="Self-initiated"
           projects={INSPIRED}
           openSlug={openSlug}
           onToggle={toggle}
@@ -247,12 +249,14 @@ export default function MobileWorkSection({
 
 function ProjectGroup({
   label,
+  sub,
   projects,
   openSlug,
   onToggle,
   onOpenCaseStudy,
 }: {
   label: string;
+  sub?: string;
   projects: Project[];
   openSlug: string | null;
   onToggle: (slug: string) => void;
@@ -260,7 +264,7 @@ function ProjectGroup({
 }) {
   return (
     <>
-      <GroupLabel>{label}</GroupLabel>
+      <GroupLabel sub={sub}>{label}</GroupLabel>
       {projects.map((project) => (
         <MobileProjectRow
           key={project.slug}
@@ -274,7 +278,7 @@ function ProjectGroup({
   );
 }
 
-function GroupLabel({ children }: { children: ReactNode }) {
+function GroupLabel({ children, sub }: { children: ReactNode; sub?: string }) {
   return (
     <div
       style={{
@@ -310,6 +314,11 @@ function GroupLabel({ children }: { children: ReactNode }) {
         }}
       />
       <span style={{ position: "relative" }}>{children}</span>
+      {sub && (
+        <span style={{ position: "relative", fontWeight: 400, opacity: 0.85, marginLeft: "0.6rem" }}>
+          · {sub}
+        </span>
+      )}
     </div>
   );
 }
