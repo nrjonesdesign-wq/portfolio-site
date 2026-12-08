@@ -18,6 +18,7 @@ import Nav, { NAV_PLANET_PX } from "@/components/nav/Nav";
 import NRJPlanet from "@/components/nav/NRJPlanet";
 import { useColorScheme, useSectionEntry } from "@/lib/scroll";
 import { EASE } from "@/lib/motion";
+import { WORK_STATUS } from "@/components/primitives/LinkedIn";
 import type { ActiveSection } from "@/components/nav/Nav";
 
 
@@ -972,15 +973,13 @@ export default function DesktopHome() {
           }}
         />
         <div className="content-grid w-full" style={{ position: "relative", zIndex: 1 }}>
-          {/* SVD + rule + AVAILABLE FOR WORK live inside ONE grid cell
-              spanning cols 3-17 — same column span as the Select Work
-              accordion on the Work section. AVAILABLE then naturally
-              right-aligns at col 17's right edge (matching the design),
-              and the flex-grown rule between SVD and AVAILABLE has equal
-              column-gap-equivalent breathing room on each side. */}
+          {/* SVD + rule + WORK_STATUS live inside ONE grid cell spanning
+              cols 3-28, so the status line right-aligns just before
+              (c) 2026. The status truncates with an ellipsis at the
+              narrowest desktop widths rather than overrunning (c) 2026. */}
           <div
             style={{
-              gridColumn: "3 / 18",
+              gridColumn: "3 / 29",
               display: "flex",
               alignItems: "center",
               gap: "1.25rem",
@@ -1007,9 +1006,17 @@ export default function DesktopHome() {
             <motion.span
               variants={footerLabelVariants}
               className="text-label"
-              style={{ color: "var(--fg)", opacity: 0.6, flex: "0 0 auto" }}
+              style={{
+                color: "var(--fg)",
+                opacity: 0.6,
+                flex: "0 1 auto",
+                minWidth: 0,
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
             >
-              Available for Work
+              {WORK_STATUS}
             </motion.span>
           </div>
 

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useRef, type ReactNode } from "react";
 import { DUR, EASE } from "@/lib/motion";
+import { WORK_STATUS_PHONE } from "@/components/primitives/LinkedIn";
 
 /**
  * Mobile shared chrome: fixed top nav + fixed bottom footer.
@@ -10,7 +11,7 @@ import { DUR, EASE } from "@/lib/motion";
  * - Nav: NRJ planet mark (orbit ring rotates with the user's scroll),
  *   hairline rule, and a bracketed Geist-Bold section label that
  *   opens the menu overlay on tap.
- * - Footer: SENIOR DESIGNER ─── AVAILABLE FOR WORK.
+ * - Footer: LA · REMOTE ─── FULL-TIME + FREELANCE.
  *
  * Both bands sit above a backdrop-blurred glass layer that tints with
  * the current section bg (matches the desktop nav/footer pattern).
@@ -183,7 +184,7 @@ export default function MobileChrome({
             color: "var(--fg)",
           }}
         >
-          <span style={{ flexShrink: 0 }}>Senior Designer</span>
+          <span style={{ flexShrink: 0 }}>{WORK_STATUS_PHONE[0]}</span>
           <div
             style={{
               flex: 1,
@@ -192,16 +193,7 @@ export default function MobileChrome({
               opacity: 0.7,
             }}
           />
-          <span style={{ flexShrink: 0 }}>Available for Work</span>
-          <div
-            style={{
-              flex: 1,
-              height: 1,
-              backgroundColor: "var(--fg)",
-              opacity: 0.7,
-            }}
-          />
-          <span style={{ flexShrink: 0 }}>© 2026</span>
+          <span style={{ flexShrink: 0 }}>{WORK_STATUS_PHONE[1]}</span>
         </div>
       </motion.footer>
     </>

@@ -231,7 +231,6 @@
    specificity (0,2,1) to beat the `.page p { margin: 0 }` reset. */
 .page p.ctaNote { margin-top: clamp(40px, 5vw, 64px); }
 /* Location / availability line under the note, in the label style. */
-.page p.ctaStatus { margin-top: 16px; font-family: var(--font-geist-mono), monospace; font-size: var(--fs-label); letter-spacing: 0.04em; text-transform: uppercase; }
 .ctaRow { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; }
 /* Email pill — same as the Contact panel's mailto button (fg bg, bg text). */
 .email, .copy { display: inline-block; font-family: var(--font-geist-mono), monospace; font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.04em; line-height: 1.2; border: 0; border-radius: 0; padding: 0.35rem 0.6rem; text-decoration: none; overflow-wrap: anywhere; }
@@ -251,7 +250,8 @@
   mask-image: linear-gradient(to top, black 30%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0.4) 80%, transparent 100%);
   -webkit-mask-image: linear-gradient(to top, black 30%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0.4) 80%, transparent 100%);
 }
-.footDeskLead { grid-column: 3 / 18; display: flex; align-items: center; gap: 1.25rem; }
+.footDeskLead { grid-column: 3 / 29; display: flex; align-items: center; gap: 1.25rem; }
+.footDeskStatus { opacity: 0.6; flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .footDeskRule { flex: 1; height: 1px; background: var(--fg); opacity: 0.35; }
 .footDeskEnd { grid-column: 29 / 31; align-self: center; justify-self: end; opacity: 0.6; }
 .footMobile { display: none; position: fixed; bottom: env(safe-area-inset-bottom, 0px); left: 0; right: 0; height: var(--m-foot-h); z-index: 60; pointer-events: none; color: var(--fg); }

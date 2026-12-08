@@ -36,5 +36,8 @@ export function LinkedInGlyph({
   );
 }
 
-/** Where and how the user works: shown in every Contact area. */
+/** Where and how the user works: the desktop footer's status label. */
 export const WORK_STATUS = "Los Angeles · remote · open to full-time and freelance";
+/** Phone footer version: the full line won't fit a phone's width, so it is
+ *  split around the footer rule (replacing SENIOR DESIGNER / © 2026). */
+export const WORK_STATUS_PHONE = ["LA · remote", "Full-time + freelance"] as const;

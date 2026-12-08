@@ -9,6 +9,7 @@ import { renderMarqueeSegment } from "@/components/sections/work/WorkSection";
 import { ChromeBackdrop, PlanetMark } from "@/components/mobile/MobileChrome";
 import MobileMenuOverlay, { type ChromeSection } from "@/components/mobile/MobileMenuOverlay";
 import styles from "./approach.module.css";
+import { WORK_STATUS, WORK_STATUS_PHONE } from "@/components/primitives/LinkedIn";
 
 const LAVENDER = "#c4b6f2";
 const INK = "#151515";
@@ -223,10 +224,10 @@ export function NavPlanet() {
  * Footer — the homepage's fixed meta row, both versions:
  *  - desktop (DesktopHome footer): 5rem bar on the 32-col grid, masked
  *    blur + 45% --bg tint backdrop; SENIOR VISUAL DESIGNER — rule —
- *    AVAILABLE FOR WORK across cols 3–17, (c) 2026 right-aligned at
+ *    WORK_STATUS across cols 3–28, (c) 2026 right-aligned at
  *    cols 29–30; labels .text-label at 60%, rule at 35%.
  *  - phones (MobileChrome footer): --m-foot-h bar with ChromeBackdrop;
- *    SENIOR DESIGNER — AVAILABLE FOR WORK — © 2026 in mono --fs-sm,
+ *    LA · REMOTE — FULL-TIME + FREELANCE in mono --fs-sm,
  *    rules at 70%.
  * Fixed to the viewport bottom and coloured by the root --bg / --fg that
  * ApproachTint switches per section, exactly as on the homepage.
@@ -242,9 +243,7 @@ export function ApproachFooter() {
               Senior Visual Designer
             </span>
             <div className={styles.footDeskRule} />
-            <span className="text-label" style={{ opacity: 0.6, flex: "0 0 auto" }}>
-              Available for Work
-            </span>
+            <span className={`text-label ${styles.footDeskStatus}`}>{WORK_STATUS}</span>
           </div>
           <span className={`text-label ${styles.footDeskEnd}`}>(c) 2026</span>
         </div>
@@ -253,11 +252,9 @@ export function ApproachFooter() {
       <footer className={styles.footMobile}>
         <ChromeBackdrop edge="bottom" />
         <div className={styles.footMobileRow}>
-          <span>Senior Designer</span>
+          <span>{WORK_STATUS_PHONE[0]}</span>
           <div className={styles.footMobileRule} />
-          <span>Available for Work</span>
-          <div className={styles.footMobileRule} />
-          <span>© 2026</span>
+          <span>{WORK_STATUS_PHONE[1]}</span>
         </div>
       </footer>
     </>

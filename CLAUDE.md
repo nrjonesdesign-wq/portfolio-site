@@ -137,7 +137,7 @@ Children place via inline `style={{ gridColumn: "3 / 19" }}` (CSS-Grid syntax: i
 | Nav              | CONTACT label                  | 29–30    | `"29 / 31"`       |
 | Footer           | SENIOR DESIGNER                | 3–5      | `"3 / 6"`         |
 | Footer           | rule (only one)                | 6–17     | `"6 / 18"`        |
-| Footer           | AVAILABLE FOR WORK             | 18–22    | `"18 / 23"`       |
+| Footer           | WORK_STATUS (end of lead cell) | ≤28      | lead cell `"3 / 29"` |
 | Footer           | (C) 2026 (no connecting rule)  | 29–30    | `"29 / 31"`       |
 | Case Study       | Left rail (header / title / tabs / body / meta) | 3–12 | `"3 / 13"` |
 | Case Study       | Right reel (auto-scrolling)    | 13–32   | `"13 / 33"`       |
@@ -257,7 +257,7 @@ invisible → dot → small → large → small → dot → invisible (re-random
 
 ## Footer
 
-Same two-layer pattern as Nav (mask-image on backdrop, content above). Single rule between SENIOR DESIGNER and AVAILABLE FOR WORK; (C) 2026 floats at col 30 with no connecting rule. Hidden during loading.
+Same two-layer pattern as Nav (mask-image on backdrop, content above). Single rule between SENIOR VISUAL DESIGNER and the WORK_STATUS line (see Social links); (C) 2026 floats at col 30 with no connecting rule. Hidden during loading.
 
 ## Motion (`lib/motion.ts`)
 
@@ -306,7 +306,7 @@ Group labels carry a quieter subtitle on the same line (`sub`, weight 400, 0.85 
 
 ## Social links
 
-- **Location / availability line** (`WORK_STATUS` in `components/primitives/LinkedIn.tsx`: "Los Angeles · remote · open to full-time and freelance") shows in the mono label style above the email in both homepage Contact sections and under the note in the /approach Contact band (`.ctaStatus`).
+- **Location / availability line** lives in the footers, not the Contact sections (moved 2026-12-08; it replaced AVAILABLE FOR WORK). `WORK_STATUS` in `components/primitives/LinkedIn.tsx` ("Los Angeles · remote · open to full-time and freelance") is the desktop footer's right label (homepage + /approach); the lead cell now spans cols 3–28 so it fits before (c) 2026, and it ellipsis-truncates at the narrowest desktop widths. Phones can't fit it, so the phone footers (MobileChrome + /approach) show `WORK_STATUS_PHONE`: LA · REMOTE ─── FULL-TIME + FREELANCE, replacing SENIOR DESIGNER and © 2026.
 - **LinkedIn** sits beside Instagram in both homepage Contact sections (desktop `ContactSection`, phone `MobileContactSection`, where the two icons share one row under the email) and at the end of the /approach Contact row. URL, aria-label and the outline glyph (same 24-unit rounded-square style as the Instagram glyph, currentColor) live in `components/primitives/LinkedIn.tsx`; change the profile URL there.
 
 ## Approach page (`/approach`)
