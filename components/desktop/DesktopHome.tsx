@@ -973,13 +973,13 @@ export default function DesktopHome() {
           }}
         />
         <div className="content-grid w-full" style={{ position: "relative", zIndex: 1 }}>
-          {/* SVD + rule + WORK_STATUS live inside ONE grid cell spanning
-              cols 3-28, so the status line right-aligns just before
-              (c) 2026. The status truncates with an ellipsis at the
-              narrowest desktop widths rather than overrunning (c) 2026. */}
+          {/* SVD — rule — WORK_STATUS — rule — (c) 2026 in ONE grid cell
+              spanning cols 3-30. The two rules flex equally, so the status
+              sits centred between SVD and (c) 2026. The status truncates
+              with an ellipsis at the narrowest desktop widths. */}
           <div
             style={{
-              gridColumn: "3 / 29",
+              gridColumn: "3 / 31",
               display: "flex",
               alignItems: "center",
               gap: "1.25rem",
@@ -997,6 +997,7 @@ export default function DesktopHome() {
               variants={footerRuleVariants}
               style={{
                 flex: 1,
+                minWidth: "2rem",
                 height: 1,
                 backgroundColor: "var(--fg)",
                 transformOrigin: "left center",
@@ -1018,21 +1019,26 @@ export default function DesktopHome() {
             >
               {WORK_STATUS}
             </motion.span>
-          </div>
 
-          <motion.span
-            variants={footerLabelVariants}
-            className="text-label"
-            style={{
-              gridColumn: "29 / 31",
-              color: "var(--fg)",
-              opacity: 0.6,
-              alignSelf: "center",
-              justifySelf: "end",
-            }}
-          >
-            (c) 2026
-          </motion.span>
+            <motion.div
+              variants={footerRuleVariants}
+              style={{
+                flex: 1,
+                minWidth: "2rem",
+                height: 1,
+                backgroundColor: "var(--fg)",
+                transformOrigin: "left center",
+              }}
+            />
+
+            <motion.span
+              variants={footerLabelVariants}
+              className="text-label"
+              style={{ color: "var(--fg)", opacity: 0.6, flex: "0 0 auto" }}
+            >
+              (c) 2026
+            </motion.span>
+          </div>
         </div>
       </motion.footer>
     </>

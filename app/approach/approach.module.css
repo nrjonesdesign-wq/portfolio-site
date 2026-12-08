@@ -250,10 +250,9 @@
   mask-image: linear-gradient(to top, black 30%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0.4) 80%, transparent 100%);
   -webkit-mask-image: linear-gradient(to top, black 30%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0.4) 80%, transparent 100%);
 }
-.footDeskLead { grid-column: 3 / 29; display: flex; align-items: center; gap: 1.25rem; }
+.footDeskLead { grid-column: 3 / 31; display: flex; align-items: center; gap: 1.25rem; }
 .footDeskStatus { opacity: 0.6; flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.footDeskRule { flex: 1; height: 1px; background: var(--fg); opacity: 0.35; }
-.footDeskEnd { grid-column: 29 / 31; align-self: center; justify-self: end; opacity: 0.6; }
+.footDeskRule { flex: 1; min-width: 2rem; height: 1px; background: var(--fg); opacity: 0.35; }
 .footMobile { display: none; position: fixed; bottom: env(safe-area-inset-bottom, 0px); left: 0; right: 0; height: var(--m-foot-h); z-index: 60; pointer-events: none; color: var(--fg); }
 .footMobileRow { position: absolute; inset: 0; padding-left: var(--m-gutter); padding-right: var(--m-gutter); display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-geist-mono), monospace; font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.04em; }
 .footMobileRow > span { flex-shrink: 0; }

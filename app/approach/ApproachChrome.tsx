@@ -224,7 +224,7 @@ export function NavPlanet() {
  * Footer — the homepage's fixed meta row, both versions:
  *  - desktop (DesktopHome footer): 5rem bar on the 32-col grid, masked
  *    blur + 45% --bg tint backdrop; SENIOR VISUAL DESIGNER — rule —
- *    WORK_STATUS across cols 3–28, (c) 2026 right-aligned at
+ *    WORK_STATUS — rule — (c) 2026 across cols 3–30 (status centred), formerly ending at
  *    cols 29–30; labels .text-label at 60%, rule at 35%.
  *  - phones (MobileChrome footer): --m-foot-h bar with ChromeBackdrop;
  *    LA · REMOTE — FULL-TIME + FREELANCE in mono --fs-sm,
@@ -244,8 +244,9 @@ export function ApproachFooter() {
             </span>
             <div className={styles.footDeskRule} />
             <span className={`text-label ${styles.footDeskStatus}`}>{WORK_STATUS}</span>
+            <div className={styles.footDeskRule} />
+            <span className="text-label" style={{ opacity: 0.6, flex: "0 0 auto" }}>(c) 2026</span>
           </div>
-          <span className={`text-label ${styles.footDeskEnd}`}>(c) 2026</span>
         </div>
       </footer>
 
